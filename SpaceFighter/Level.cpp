@@ -3,6 +3,7 @@
 #include "EnemyShip.h"
 #include "Blaster.h"
 #include "GameplayScreen.h"
+#include <cmath>
 
 std::vector<Explosion*> Level::s_explosions;
 
@@ -276,6 +277,31 @@ void Level::Draw(SpriteBatch& spriteBatch)
 	for (int i = 0; i < health; i++)
 	{
 		spriteBatch.Draw(m_pHeartTexture, Vector2(20 + (i * 50), 40));
+	}
+	
+	int secondsLeft =
+		(int)m_pPlayerShip->GetSpeedBoostTimer();
+
+	std::string boostText = "SPEED BOOST :";
+
+	std::string timerText =
+		std::to_string(secondsLeft);
+
+	if (secondsLeft > 0)
+	{
+		spriteBatch.DrawString(
+			m_pHudFont,
+			&boostText,
+			Vector2(575, 30),
+			Color::LIGHTBLUE
+		);
+
+		spriteBatch.DrawString(
+			m_pHudFont,
+			&timerText,
+			Vector2(900, 30),
+			Color::LIGHTBLUE
+		);
 	}
 
 	spriteBatch.End();

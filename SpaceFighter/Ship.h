@@ -97,7 +97,7 @@ protected:
 
 private:
 
-	float m_speed = 800; // pixels per second
+	float m_speed = 775; // pixels per second
 
 	float m_maxHitPoints = 3;
 	float m_hitPoints = m_maxHitPoints;
