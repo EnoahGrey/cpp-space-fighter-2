@@ -187,6 +187,7 @@
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="Ship.cpp" />
     <ClCompile Include="SpaceFighter.cpp" />
+    <ClCompile Include="SpeedBoostPowerUp.cpp" />
     <ClCompile Include="TriggerType.cpp" />
     <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
@@ -212,6 +213,7 @@
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="Ship.h" />
     <ClInclude Include="SpaceFighter.h" />
+    <ClInclude Include="SpeedBoostPowerUp.h" />
     <ClInclude Include="TriggerType.h" />
     <ClInclude Include="Weapon.h" />
   </ItemGroup>

@@ -5,6 +5,7 @@
 #include "PlayerShip.h"
 #include "CollisionManager.h"
 #include "Explosion.h"
+#include "SpeedBoostPowerUp.h"
 
 using namespace KatanaEngine;
 
@@ -157,6 +158,9 @@ private:
 	std::vector<GameObject*>::iterator m_gameObjectIt;
 
 	PlayerShip* m_pPlayerShip;
+
+	SpeedBoostPowerUp* m_pSpeedBoost = nullptr;
+
 	std::vector<Projectile*> m_projectiles;
 
 	void CheckCollisions(std::vector<GameObject*>& sector);

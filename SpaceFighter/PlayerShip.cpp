@@ -39,7 +39,6 @@ void PlayerShip::HandleInput(const InputState& input)
 		if (input.IsKeyDown(Key::UP)) direction.Y--;
 		if (input.IsKeyDown(Key::Right)) direction.X++;
 		if (input.IsKeyDown(Key::Left)) direction.X--;
-		if (input.IsKeyDown(Key::B)) { ActivateSpeedBoost(); } //TEST LINE: Press B to activate speed boost.
 		// Normalize the direction
 		if (direction.X != 0 && direction.Y != 0)
 		{

@@ -3,6 +3,7 @@
 #include "EnemyShip.h"
 #include "Blaster.h"
 #include "GameplayScreen.h"
+#include "SpeedBoostPowerUp.h"
 #include <cmath>
 
 std::vector<Explosion*> Level::s_explosions;
@@ -32,6 +33,27 @@ void PlayerCollidesWithEnemy(GameObject* pObject1, GameObject* pObject2)
 	pEnemyShip->Hit(std::numeric_limits<float>::max());
 }
 
+// Callback function for when the player collects a speed boost power up. //
+void PlayerCollectsSpeedBoost(
+	GameObject* pObject1,
+	GameObject* pObject2)
+{
+	bool m =
+		pObject1->HasMask(CollisionType::Player);
+
+	PlayerShip* pPlayerShip =
+		(PlayerShip*)((m) ? pObject1 : pObject2);
+
+	SpeedBoostPowerUp* pPowerUp =
+		(SpeedBoostPowerUp*)((!m) ? pObject1 : pObject2);
+
+	pPlayerShip->ActivateSpeedBoost();
+
+	pPowerUp->PlaySound();
+
+	pPowerUp->Deactivate();
+}
+
 
 Level::Level()
 {
@@ -50,6 +72,12 @@ Level::Level()
 
 	// Setup player ship
 	m_pPlayerShip = new PlayerShip();
+
+	// Setup speed boost power up
+	m_pSpeedBoost = new SpeedBoostPowerUp();
+
+	AddGameObject(m_pSpeedBoost);
+
 	Blaster* pBlaster = new Blaster("Main Blaster");
 	pBlaster->SetProjectilePool(&m_projectiles);
 	m_pPlayerShip->AttachItem(pBlaster, Vector2::UNIT_Y * -20);
@@ -70,10 +98,12 @@ Level::Level()
 	CollisionType playerShip = (CollisionType::Player | CollisionType::Ship);
 	CollisionType playerProjectile = (CollisionType::Player | CollisionType::Projectile);
 	CollisionType enemyShip = (CollisionType::Enemy | CollisionType::Ship);
+	CollisionType powerUp = (CollisionType::PowerUp);
 
 	pC->AddNonCollisionType(playerShip, playerProjectile);
 	pC->AddCollisionType(playerProjectile, enemyShip, PlayerShootsEnemy);
 	pC->AddCollisionType(playerShip, enemyShip, PlayerCollidesWithEnemy);
+	pC->AddCollisionType(playerShip, powerUp, PlayerCollectsSpeedBoost);
 }
 
 Level::~Level()
@@ -92,6 +122,8 @@ Level::~Level()
 void Level::LoadContent(ResourceManager& resourceManager)
 {
 	m_pPlayerShip->LoadContent(resourceManager);
+
+	m_pSpeedBoost->LoadContent(resourceManager);
 
 	Font::SetLoadSize(40, true);
 	m_pHudFont = resourceManager.Load<Font>("Fonts\\Arialbd.ttf");
