@@ -2,12 +2,14 @@
 
 #include "Level02.h"
 #include "BioEnemyShip.h"
+#include "BioEnemyArmored.h"
 
 
 void Level02::LoadContent(ResourceManager& resourceManager)
 {
 	// Setup enemy ships
 	Texture* pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
+	Texture* pArmoredTexture = resourceManager.Load<Texture>("Textures\\BioEnemyArmored.png");
 
 	const int COUNT = 22;
 
@@ -36,6 +38,30 @@ void Level02::LoadContent(ResourceManager& resourceManager)
 	{
 		delay += delays[i];
 		position.Set(xPositions[i] * Game::GetScreenWidth(), -pTexture->GetCenter().Y);
+
+		// This sets it up so that every 5th enemy is an armored enemy.
+		if (i == 5 || i == 10 || i == 15 || i == 20)
+		{
+			BioEnemyArmored* pEnemy =
+				new BioEnemyArmored();
+
+			pEnemy->SetTexture(pArmoredTexture);
+			pEnemy->SetCurrentLevel(this);
+			pEnemy->Initialize(position, (float)delay);
+
+			AddGameObject(pEnemy);
+		}
+		else
+		{
+			BioEnemyShip* pEnemy =
+				new BioEnemyShip();
+
+			pEnemy->SetTexture(pTexture);
+			pEnemy->SetCurrentLevel(this);
+			pEnemy->Initialize(position, (float)delay);
+
+			AddGameObject(pEnemy);
+		}
 
 		BioEnemyShip* pEnemy = new BioEnemyShip();
 		pEnemy->SetTexture(pTexture);
