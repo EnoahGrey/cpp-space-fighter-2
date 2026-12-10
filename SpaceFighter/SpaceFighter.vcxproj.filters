@@ -104,6 +104,9 @@
     <ClCompile Include="SpeedBoostPowerUp.cpp">
       <Filter>Source Files\Game Objects\Misc</Filter>
     </ClCompile>
+    <ClCompile Include="BioEnemyArmored.cpp">
+      <Filter>Source Files\Game Objects\Ships</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainMenuScreen.h">
@@ -162,6 +165,9 @@
     </ClInclude>
     <ClInclude Include="SpeedBoostPowerUp.h">
       <Filter>Source Files\Game Objects\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="BioEnemyArmored.h">
+      <Filter>Source Files\Game Objects\Ships</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
