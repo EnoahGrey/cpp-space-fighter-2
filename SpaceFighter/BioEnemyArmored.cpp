@@ -10,6 +10,9 @@ BioEnemyArmored::BioEnemyArmored()
 	SetSpeed(75);
 	SetMaxHitPoints(2);
 	SetCollisionRadius(25);
+
+	// Set the point value for the BioEnemyShip to 30 points.
+	m_pointValue = 30;
 }
 
 

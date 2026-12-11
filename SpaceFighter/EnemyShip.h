@@ -42,6 +42,8 @@ public:
 		@return Returns the collision type of the enemy ship. */
 	virtual CollisionType GetCollisionType() const { return CollisionType::Enemy | CollisionType::Ship; }
 
+	
+	virtual int GetPoints() const { return m_points; }
 
 protected:
 
@@ -52,6 +54,9 @@ protected:
 
 
 private:
+
+	int m_points = 5;
+	bool m_isNotDestroyed = true;
 
 	double m_delaySeconds = 0;
 

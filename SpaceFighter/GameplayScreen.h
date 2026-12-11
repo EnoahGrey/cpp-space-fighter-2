@@ -45,7 +45,18 @@ public:
 	//gameplay screens should be able to pause the game, so this returns true.
 	bool CanPause() const override{ return true; }
 
+	#pragma region ScoreLineCode
+		//scoretracker for points accumulated durring play
+		//virtual int ScoreLine(int score); //using this to display score on screen.
+		virtual void AddPoints(int points) { m_score += points; }; //using this to add points to score when enemies are destroyed.
+	#pragma endregion
+	
 private:
+
+	#pragma region ScoreLineCode
+		int m_score = 0;
+		KatanaEngine::Font* m_pScoreFont = nullptr;
+	#pragma endregion
 
 	int m_levelIndex = 0;
 

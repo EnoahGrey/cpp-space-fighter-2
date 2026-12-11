@@ -39,6 +39,15 @@ void Ship::Hit(const float damage)
 
 	std::cout << ToString() << " was destroyed!" << std::endl; //prints message to console when ship is destroyed.
 
+	#pragma region ScoreLineCode
+		//if the ship is not a player ship, add points to the score when it is destroyed.
+		if (GetCollisionType() != CollisionType::Player)
+		{
+			//add points to the score when the ship is destroyed based on specific ship point values.
+			GetCurrentLevel()->AddPoints(m_pointValue);
+		}
+	#pragma endregion	
+
 	GameObject::Deactivate();
 	GetCurrentLevel()->SpawnExplosion(this);
 }

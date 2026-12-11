@@ -11,6 +11,7 @@ BioEnemyShip::BioEnemyShip()
 }
 
 
+
 void BioEnemyShip::Update(const GameTime& gameTime)
 {
 	if (IsActive())
@@ -34,3 +35,4 @@ void BioEnemyShip::Draw(SpriteBatch& spriteBatch)
 		spriteBatch.Draw(m_pTexture, GetPosition(), Color::WHITE * alpha, m_pTexture->GetCenter(), Vector2::ONE, Math::PI, 1);
 	}
 }
+

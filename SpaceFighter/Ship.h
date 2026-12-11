@@ -3,6 +3,7 @@
 
 #include "GameObject.h"
 #include "Weapon.h"
+#include "GameplayScreen.h"
 
 /** @brief Represents a ship in the game. */
 class Ship : public GameObject, public IAttachable
@@ -75,8 +76,16 @@ public:
 		@return Returns the max hit points of the ship. */
 	virtual float GetMaxHitPoints() const { return m_maxHitPoints; }
 
+	#pragma region ScoreLineCode
+		int GetScore() const { return m_pointValue; }
+		virtual void setPointValue(int points) { m_pointValue = points; }
+	#pragma endregion
 
 protected:
+
+	#pragma region ScoreLineCode
+		int m_pointValue = 5;
+	#pragma endregion	
 
 	/** @brief Initializes the ship. */
 	virtual void Initialize();

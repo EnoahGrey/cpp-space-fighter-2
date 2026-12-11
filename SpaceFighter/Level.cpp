@@ -18,7 +18,20 @@ void PlayerShootsEnemy(GameObject* pObject1, GameObject* pObject2)
 	Projectile* pPlayerProjectile = (Projectile*)((!m) ? pObject1 : pObject2);
 	pEnemyShip->Hit(pPlayerProjectile->GetDamage());
 	pPlayerProjectile->Deactivate();
+
 }
+
+#pragma region ScoreLineCode
+
+	void Level::AddPoints(int points)
+	{
+		if (m_pGameplayScreen)
+		{
+			m_pGameplayScreen->AddPoints(points);
+		}
+	}
+
+#pragma endregion
 
 /** brief Callback function for when the player collides with an enemy. */
 void PlayerCollidesWithEnemy(GameObject* pObject1, GameObject* pObject2)
