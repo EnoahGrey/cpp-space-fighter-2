@@ -110,6 +110,11 @@ public:
 		return pClosest;
 	}
 
+	#pragma region ScoreLineCode 
+
+		virtual void AddPoints(int points);
+
+	#pragma endregion
 
 protected:
 
@@ -130,6 +135,8 @@ protected:
 	virtual AudioSample* GetBackgroundAudio() { return m_pAudio; }
 
 private:
+
+	
 
 	static std::vector<Explosion*> s_explosions;
 	//std::vector<Explosion *>::iterator m_explosionIt;
