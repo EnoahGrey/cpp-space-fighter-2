@@ -179,9 +179,45 @@ void Level::Update(const GameTime& gameTime)
 		}
 	}
 
+	// Check if the level has started by checking if any enemies are active. //
+	if (!m_levelStarted)
+	{
+		for (GameObject* pGameObject : m_gameObjects)
+		{
+			EnemyShip* pEnemy =
+				dynamic_cast<EnemyShip*>(pGameObject);
+
+			if (pEnemy && pEnemy->IsActive())
+			{
+				m_levelStarted = true;
+				break;
+			}
+		}
+	}
+
+	// Checks if the level is complete and whether or not all enemies have been destroyed, or left the screen. //
+	if (m_levelStarted && IsLevelComplete())
+	{
+		if (!m_levelComplete)
+		{
+			m_levelComplete = true;
+			m_levelCompleteTimer = 3.0f;
+		}
+
+		m_levelCompleteTimer -= gameTime.GetElapsedTime();
+
+		if (m_levelCompleteTimer <= 0)
+		{
+			m_readyToAdvance = true;
+		}
+	}
+
 	for (Explosion* pExplosion : s_explosions) pExplosion->Update(gameTime);
 
 	if (!m_pPlayerShip->IsActive()) GetGameplayScreen()->Exit();
+
+	
+
 }
 
 
@@ -243,12 +279,32 @@ void Level::SpawnExplosion(GameObject* pExplodingObject)
 	pExplosion->Activate(pExplodingObject->GetPosition(), scale);
 }
 
+// Returns true if all enemies have been destroyed. False otherwise. //
+bool Level::IsLevelComplete() const
+{
+	int activeEnemies = 0;
+
+	for (GameObject* pGameObject : m_gameObjects)
+	{
+		EnemyShip* pEnemy =
+			dynamic_cast<EnemyShip*>(pGameObject);
+
+		if (pEnemy)
+		{
+			if (pEnemy->IsActive())
+			{
+				activeEnemies++;
+			}
+		}
+	}
+
+	return activeEnemies == 0;
+}
 
 float Level::GetAlpha() const
 {
 	return GetGameplayScreen()->GetAlpha();
 }
-
 
 void Level::CheckCollisions(std::vector<GameObject*>& gameObjects)
 {
@@ -277,6 +333,7 @@ void Level::CheckCollisions(std::vector<GameObject*>& gameObjects)
 
 void Level::Draw(SpriteBatch& spriteBatch)
 {
+
 	spriteBatch.Begin();
 
 	const float alpha = GetGameplayScreen()->GetAlpha();
@@ -290,19 +347,6 @@ void Level::Draw(SpriteBatch& spriteBatch)
 		GameObject* pGameObject = (*m_gameObjectIt);
 		pGameObject->Draw(spriteBatch);
 	}
-
-	//std::string hpText =
-	//	"Health: " +
-	//	std::to_string((int)m_pPlayerShip->GetHitPoints()) +
-	//	"/" +
-	//	std::to_string((int)m_pPlayerShip->GetMaxHitPoints());
-
-	//spriteBatch.DrawString(
-	//	m_pHudFont,
-	//	&hpText,
-	//	Vector2(10, 40),
-	//	Color::LIMEGREEN
-	//);
 
 	int health = (int)m_pPlayerShip->GetHitPoints();
 
@@ -333,6 +377,22 @@ void Level::Draw(SpriteBatch& spriteBatch)
 			&timerText,
 			Vector2(900, 30),
 			Color::LIGHTBLUE
+		);
+	}
+
+	// If the level is complete, draw a fade effect over the screen. //
+	if (m_levelComplete)
+	{
+		float fadeAlpha =
+			1.0f - (m_levelCompleteTimer / 3.0f);
+
+		fadeAlpha =
+			Math::Clamp(0.0f, 1.0f, fadeAlpha);
+
+		spriteBatch.Draw(
+			m_pBackground,
+			Vector2::ZERO,
+			Color::BLACK * fadeAlpha
 		);
 	}
 

@@ -41,6 +41,9 @@ public:
 	/** @brief Load a specific level.
 		@param levelIndex The index of the level to load. */
 	virtual void LoadLevel(const int levelIndex);
+
+	// Advances to the next level. If there are no more levels, it will return to the main menu. //
+	virtual void AdvanceLevel();
 	
 	//gameplay screens should be able to pause the game, so this returns true.
 	bool CanPause() const override{ return true; }
@@ -48,6 +51,10 @@ public:
 private:
 
 	int m_levelIndex = 0;
+
+	bool m_transitionToNextLevel = false;
+
+	float m_transitionTimer = 0.0f;
 
 	Level *m_pLevel = nullptr;
 
