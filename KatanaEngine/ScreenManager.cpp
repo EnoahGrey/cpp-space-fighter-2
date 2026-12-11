@@ -145,7 +145,9 @@ namespace KatanaEngine
 
 	void ScreenManager::AddScreen(Screen *pScreen)
 	{
-		m_isPaused = false; // reset pause state when a new screen is added
+		#pragma region PauseCode
+				m_isPaused = false; // reset pause state when a new screen is added
+		#pragma endregion		
 
 		pScreen->SetScreenManager(*this);
 		pScreen->LoadContent(*GetResourceManager());

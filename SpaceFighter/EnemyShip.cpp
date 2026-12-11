@@ -6,6 +6,8 @@ EnemyShip::EnemyShip()
 {
 	SetMaxHitPoints(1);
 	SetCollisionRadius(20);
+	
+	
 }
 
 

@@ -4,6 +4,7 @@
 #include "Level.h"
 #include "Level01.h"
 #include "Level02.h"
+#include <string>
 
 GameplayScreen::GameplayScreen(const int levelIndex)
 	: m_levelIndex(levelIndex)
@@ -19,6 +20,14 @@ GameplayScreen::GameplayScreen(const int levelIndex)
 void GameplayScreen::LoadContent(ResourceManager& resourceManager)
 {
 	m_pResourceManager = &resourceManager;
+
+#pragma region ScoreLionCode
+	// Reset the score when loading content for a new Game.
+	m_score = 0;
+	// Load the font for displaying the score on screen.
+	m_pScoreFont = resourceManager.Load<Font>("Fonts\\Arialbd.ttf");
+#pragma endregion
+	
 	LoadLevel(m_levelIndex);
 }
 
@@ -96,4 +105,22 @@ void GameplayScreen::AdvanceLevel()
 
 	// Sets the transition timer to 2 seconds, which is the time it takes for the screen to fade out and transition to the next level. //
 	m_transitionTimer = 2.0f;
+}
+
+	spriteBatch.Begin(SpriteSortMode::Deferred, BlendState::Additive);
+
+	#pragma region ScoreLineCode
+		//variables for getting the score to display on the screen, top right.
+		float x = Game::GetScreenWidth() - 20;
+		float y = 20;
+		Game::GetScreenWidth();
+		// Draw the score on the screen.
+		std::string scoreText = "SCORE: " + std::to_string(int(m_score));
+		if (m_pScoreFont != nullptr)
+		{
+			spriteBatch.DrawString(m_pScoreFont, &scoreText, Vector2( x , y ), Color::WHITE, TextAlign::Right); //needed the & for a pointer to the string, otherwise it was giving an error.
+		}
+	#pragma endregion
+	
+	spriteBatch.End();
 }
