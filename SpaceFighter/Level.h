@@ -71,6 +71,11 @@ public:
 		@return True if the screen is transitioning. */
 	virtual bool IsScreenTransitioning() const { return GetAlpha() < 1; }
 
+	// Returns true when no active enemies remain. //
+	virtual bool IsLevelComplete() const;
+
+	virtual bool IsReadyToAdvance() const { return m_readyToAdvance; }
+
 	/** @brief Get a pointer to the closest object of a specific type.
 		@param position The position to check from.
 		@param range The maximum range to check.
@@ -179,5 +184,19 @@ private:
 	virtual unsigned int GetTotalSectorCount() const { return m_totalSectorCount; }
 
 	virtual std::vector<GameObject*>* GetSectors() { return m_pSectors; }
+
+
+	/// @brief Get a pointer to the player ship.
+	virtual PlayerShip* GetPlayerShip() { return m_pPlayerShip; }
+
+
+	// Returns true if all enemies have been destroyed, false otherwise. //
+	bool m_levelComplete = false;
+
+	bool m_readyToAdvance = false;
+
+	bool m_levelStarted = false;
+
+	float m_levelCompleteTimer = 0.0f;
 
 };
