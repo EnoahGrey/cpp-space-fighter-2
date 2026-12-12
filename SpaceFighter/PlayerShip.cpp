@@ -1,6 +1,7 @@
 
 #include "PlayerShip.h"
 #include "Level.h"
+#include "Blaster.h"
 
 void PlayerShip::LoadContent(ResourceManager& resourceManager)
 {
@@ -89,6 +90,21 @@ void PlayerShip::Update(const GameTime& gameTime)
 		}
 	}
 
+	if (m_rapidFireActive)
+	{
+		m_rapidFireTimer -= gameTime.GetElapsedTime();
+
+		if (m_rapidFireTimer <= 0)
+		{
+			m_rapidFireActive = false;
+			Blaster* pBlaster = (Blaster*)GetWeapon("Main Blaster");
+			if (pBlaster)
+			{
+				pBlaster->SetCooldownSeconds(0.35f); // Reset the fire rate to 0.35 seconds per shot //
+			}
+		}
+	}
+
 	// Get the velocity for the direction that the player is trying to go.
 	Vector2 targetVelocity = m_desiredDirection * GetSpeed() * gameTime.GetElapsedTime();
 	// We can't go from 0-100 mph instantly! This line interpolates the velocity for us.
@@ -154,6 +170,21 @@ void PlayerShip::ActivateSpeedBoost()
 
 	m_pTexture = m_pBoostTexture;
 }
+
+#pragma region RapidFireCode
+void PlayerShip::ActivateRapidFire()
+{
+	m_rapidFireActive = true;
+	m_rapidFireTimer = 10.0f; // Sets the duration of the rapid fire to 10 seconds //
+
+	Blaster* pBlaster = (Blaster*)GetWeapon("Main Blaster");
+	if (pBlaster)
+	{
+		pBlaster->SetCooldownSeconds(0.15f); // nearly doubles the fire rate.
+	}
+}
+#pragma endregion
+
 
 Vector2 PlayerShip::GetHalfDimensions() const
 {
