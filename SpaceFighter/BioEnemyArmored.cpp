@@ -50,4 +50,9 @@ void BioEnemyArmored::Hit(const float damage)
 	{
 		m_color = Color::RED;
 	}
+
+	if (!IsActive())
+	{
+		GetCurrentLevel()->TrySpawnPowerUp(GetPosition());
+	}
 }

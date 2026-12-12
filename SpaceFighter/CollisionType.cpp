@@ -7,3 +7,4 @@ const CollisionType CollisionType::Enemy		= CollisionType(1 << 1);
 const CollisionType CollisionType::Ship			= CollisionType(1 << 2);
 const CollisionType CollisionType::Projectile	= CollisionType(1 << 3);
 const CollisionType CollisionType::PowerUp = CollisionType(1 << 4);
+const CollisionType CollisionType::RapidFire	= CollisionType(1 << 5); // Add RapidFire collision type so SpeedBoost doesnt also activate.

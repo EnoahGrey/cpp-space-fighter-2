@@ -5,6 +5,7 @@
 #include "GameplayScreen.h"
 #include "SpeedBoostPowerUp.h"
 #include <cmath>
+#include "RapidFirePowerUp.h"
 
 std::vector<Explosion*> Level::s_explosions;
 
@@ -67,6 +68,21 @@ void PlayerCollectsSpeedBoost(
 	pPowerUp->Deactivate();
 }
 
+#pragma region RapidFireCode
+
+	void PlayerCollectsRapidFire(GameObject* pObject1, GameObject* pObject2)
+	{
+		bool m = pObject1->HasMask(CollisionType::Player);
+		PlayerShip* pPlayerShip = (PlayerShip*)((m) ? pObject1 : pObject2);
+		RapidFirePowerUp* pPowerUp = (RapidFirePowerUp*)((!m) ? pObject1 : pObject2);
+
+		pPlayerShip->ActivateRapidFire();
+		pPowerUp->PlaySound();
+		pPowerUp->Deactivate();
+	}
+
+#pragma endregion
+
 
 Level::Level()
 {
@@ -85,11 +101,19 @@ Level::Level()
 
 	// Setup player ship
 	m_pPlayerShip = new PlayerShip();
-
+	
 	// Setup speed boost power up
 	m_pSpeedBoost = new SpeedBoostPowerUp();
-
+	
 	AddGameObject(m_pSpeedBoost);
+
+	#pragma region RapidFireCode
+
+		m_pRapidFire = new RapidFirePowerUp();
+
+		AddGameObject(m_pRapidFire);
+
+	#pragma endregion
 
 	Blaster* pBlaster = new Blaster("Main Blaster");
 	pBlaster->SetProjectilePool(&m_projectiles);
@@ -112,11 +136,13 @@ Level::Level()
 	CollisionType playerProjectile = (CollisionType::Player | CollisionType::Projectile);
 	CollisionType enemyShip = (CollisionType::Enemy | CollisionType::Ship);
 	CollisionType powerUp = (CollisionType::PowerUp);
+	CollisionType rapidFirePowerUp = (CollisionType::PowerUp | CollisionType::RapidFire); // Add collision type for rapid fire power up
 
 	pC->AddNonCollisionType(playerShip, playerProjectile);
 	pC->AddCollisionType(playerProjectile, enemyShip, PlayerShootsEnemy);
 	pC->AddCollisionType(playerShip, enemyShip, PlayerCollidesWithEnemy);
 	pC->AddCollisionType(playerShip, powerUp, PlayerCollectsSpeedBoost);
+	pC->AddCollisionType(playerShip, rapidFirePowerUp, PlayerCollectsRapidFire); // Add collision type for player ship and rapid fire power up
 }
 
 Level::~Level()
@@ -137,6 +163,8 @@ void Level::LoadContent(ResourceManager& resourceManager)
 	m_pPlayerShip->LoadContent(resourceManager);
 
 	m_pSpeedBoost->LoadContent(resourceManager);
+
+	m_pRapidFire->LoadContent(resourceManager); // Load the rapid fire power up content
 
 	Font::SetLoadSize(40, true);
 	m_pHudFont = resourceManager.Load<Font>("Fonts\\Arialbd.ttf");
@@ -290,6 +318,24 @@ void Level::SpawnExplosion(GameObject* pExplodingObject)
 	const float dramaticEffect = 2.2f;
 	const float scale = scaleToObjectSize * dramaticEffect;
 	pExplosion->Activate(pExplodingObject->GetPosition(), scale);
+}
+
+void Level::TrySpawnPowerUp(Vector2 position)
+{
+	int randomDrop = rand() % 100;
+	if (randomDrop > 50) return; // 50% chance to drop a power-up
+
+	int powerUpType = rand() % 2; // Randomly choose between speed boost and rapid fire power-up
+	if (powerUpType == 0 && m_pSpeedBoost && !m_pSpeedBoost->IsActive())
+	{
+		m_pSpeedBoost->m_isSpawned(position);
+		m_pSpeedBoost->Activate();
+	}
+	else if (powerUpType == 1 && m_pRapidFire && !m_pRapidFire->IsActive())
+	{
+		m_pRapidFire->m_isSpawned(position);
+		m_pRapidFire->Activate();
+	}
 }
 
 // Returns true if all enemies have been destroyed. False otherwise. //

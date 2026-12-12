@@ -19,20 +19,43 @@ void SpeedBoostPowerUp::LoadContent(ResourceManager& resourceManager)
     Deactivate();
 }
 
+void SpeedBoostPowerUp::m_isSpawned(Vector2 position)
+{
+    SetPosition(position);
+    Activate();
+    m_hasSpawned = true;
+}
+
 void SpeedBoostPowerUp::Update(const GameTime& gameTime)
 {
-    if (!m_hasSpawned)
+
+    if (!IsActive()) return;
+
+    TranslatePosition(Vector2(0, 200) * gameTime.GetElapsedTime());
+    GetCurrentLevel()->UpdateSectorPosition(this);
+
+    if (GetPosition().Y > Game::GetScreenHeight() + 50)
     {
-        m_spawnDelay -= gameTime.GetElapsedTime();
-
-        if (m_spawnDelay <= 0)
-        {
-            Activate();
-            m_hasSpawned = true;
-        }
-
-        return;
+        Deactivate();
     }
+  //  if (!m_hasSpawned)
+  //  {
+		////m_spawnDelay -= gameTime.GetElapsedTime(); //timer based spawn
+
+  //      void SpeedBoostPowerUp::m_hasSpawned(Vector2 position)
+  //      {
+  //          SetPosition(position);
+  //          Activate();
+  //          m_hasSpawned = true;
+  //      }
+
+  //      if (m_spawnDelay <= 0)
+  //      {
+  //          Activate();
+  //          m_hasSpawned = true;
+  //      }
+
+  //  }
 
 	// This will move the power-up down the screen. //
     TranslatePosition(

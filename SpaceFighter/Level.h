@@ -6,6 +6,7 @@
 #include "CollisionManager.h"
 #include "Explosion.h"
 #include "SpeedBoostPowerUp.h"
+#include "RapidFirePowerUp.h"
 
 using namespace KatanaEngine;
 
@@ -115,6 +116,8 @@ public:
 		return pClosest;
 	}
 
+	virtual void TrySpawnPowerUp(const Vector2 position);
+
 	#pragma region ScoreLineCode 
 
 		virtual void AddPoints(int points);
@@ -140,9 +143,7 @@ protected:
 	virtual AudioSample* GetBackgroundAudio() { return m_pAudio; }
 
 private:
-
 	
-
 	static std::vector<Explosion*> s_explosions;
 	//std::vector<Explosion *>::iterator m_explosionIt;
 
@@ -172,6 +173,10 @@ private:
 	PlayerShip* m_pPlayerShip;
 
 	SpeedBoostPowerUp* m_pSpeedBoost = nullptr;
+
+	#pragma region RapidFireCode
+		RapidFirePowerUp* m_pRapidFire = nullptr;
+	#pragma endregion	
 
 	std::vector<Projectile*> m_projectiles;
 

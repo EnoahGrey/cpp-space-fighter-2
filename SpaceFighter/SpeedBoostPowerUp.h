@@ -15,6 +15,8 @@ public:
 
     virtual void LoadContent(ResourceManager& resourceManager);
 
+    void m_isSpawned(Vector2 position);
+
     virtual void Update(const GameTime& gameTime);
 
     virtual void Draw(SpriteBatch& spriteBatch);

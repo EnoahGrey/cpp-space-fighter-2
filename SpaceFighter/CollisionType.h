@@ -26,6 +26,7 @@ public:
 	static const CollisionType Ship;
 	static const CollisionType Projectile;
 	static const CollisionType PowerUp;
+	static const CollisionType RapidFire; // Add RapidFire collision type so SpeedBoost doesnt also activate.
 
 	CollisionType &CollisionType::operator=(const CollisionType &type)
 	{

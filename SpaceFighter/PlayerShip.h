@@ -63,6 +63,12 @@ public:
 
 	virtual float GetSpeedBoostTimer() const { return m_speedBoostTimer; }
 
+	#pragma region RapidFireCode
+		virtual void ActivateRapidFire();
+		virtual bool IsRapidFireActive() const { return m_rapidFireActive; }
+		virtual float GetRapidFireTimer() const { return m_rapidFireTimer; }
+	#pragma endregion
+
 protected:
 
 	/** @brief Sets the responsiveness of the player ship.
@@ -79,6 +85,11 @@ protected:
 
 
 private:
+
+	#pragma region RapidFireCode
+		bool m_rapidFireActive	= false;
+		float m_rapidFireTimer	= 0.0f;
+	#pragma endregion
 
 	Vector2 m_desiredDirection;
 	Vector2 m_velocity;
